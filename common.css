@@ -1,14 +1,23 @@
-/* Shared top bar: buttons on the first line, title and text-size buttons below, on every phone width */
-header, header.topbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 8px; padding: 12px 14px; }
-header::after { content: ""; order: 1; flex-basis: 100%; margin-top: -10px; }
-header .hbtn { display: inline-flex; flex: none; align-items: center; gap: 5px; min-height: 36px; padding: 6px 14px; border-radius: 999px; background: rgba(255,255,255,0.15); color: #fff; font-size: 14px; font-weight: 600; line-height: 1; white-space: nowrap; text-decoration: none; }
-header .hbtn.report { margin-left: auto; background: #f5c518; color: #333; }
-header .hbtn.home { margin-left: auto; }
-header .hbtn.report ~ .hbtn.home { margin-left: 0; }
-header h1 { order: 2; flex: 1; min-width: 0; }
-.textsize { order: 3; display: flex; flex: none; gap: 6px; }
-.textsize button { min-width: 44px; min-height: 36px; border: 1px solid rgba(255,255,255,0.4); border-radius: 8px; background: #fff; color: #005c2e; font: 700 15px/1 'Inter', sans-serif; cursor: pointer; touch-action: manipulation; }
-.textsize button:disabled { opacity: 0.45; cursor: default; }
+/* Shared top bar: Back on the left, page name in the middle, Report + Home on the right. It stays at the top while scrolling. */
+header, header.topbar { display: grid; grid-template-columns: var(--side, max-content) minmax(0, 1fr) var(--side, max-content); align-items: center; gap: 8px; padding: 10px 10px; position: sticky; top: 0; z-index: 11; }
+header > .hbtn { justify-self: start; }
+header h1 { min-width: 0; text-align: center; line-height: 1.25; overflow-wrap: break-word; }
+.hright { justify-self: end; display: flex; gap: 6px; }
+header .hbtn { display: inline-flex; flex: none; align-items: center; gap: 4px; min-height: 34px; padding: 6px 11px; border-radius: 999px; background: rgba(255,255,255,0.15); color: #fff; font-size: 13px; font-weight: 600; line-height: 1; white-space: nowrap; text-decoration: none; }
+header .hbtn.report { background: #f5c518; color: #333; }
+/* Text size buttons sit beside the search box; the search row sticks just under the green bar */
+.toolbar { top: var(--hh, 0px) !important; }
+.search-wrap { display: flex; align-items: center; gap: 6px; }
+.search-wrap input { flex: 1; min-width: 0; width: auto !important; }
+.textsize { display: flex; flex: none; gap: 6px; }
+.textsize button { min-width: 42px; height: 40px; padding: 0 8px; border: 1px solid #ccd; border-radius: 8px; background: #f0f4f2; color: #005c2e; font: 700 15px/1 'Inter', sans-serif; cursor: pointer; touch-action: manipulation; }
+.textsize button:active { background: #dde8e3; }
+/* Hospital Directory hub (green glass page, no search box): buttons on the right above the list */
+.textsize.onglass { justify-content: flex-end; margin-bottom: 12px; }
+.textsize.onglass button { background: rgba(255,255,255,0.12); border-color: rgba(255,255,255,0.3); color: #fff; }
+/* Phones: on pages with Report, Home shows just the house so the page name has room to sit in the middle */
+@media (max-width: 429px) { header:has(.report) .hbtn.home .lbl { display: none; } header:has(.report) .hbtn.home { padding: 6px 10px; } }
+.textsize button:disabled { opacity: 0.4; cursor: default; }
 /* Wide tables scroll inside their own area, so the top bar never gets pushed off screen */
 main { overflow-x: auto; }
 /* Phones: four columns cannot fit, so each row shows the name with its details underneath */

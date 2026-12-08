@@ -26,7 +26,24 @@
       el.onclick = function () { step(b[2]); };
       box.appendChild(el); buttons.push(el);
     });
-    header.appendChild(box);
+    var search = document.querySelector('.search-wrap'), main = document.querySelector('main');
+    if (search) search.appendChild(box);
+    else if (main) { box.className += ' onglass'; main.insertBefore(box, main.firstChild); }
+    else header.appendChild(box);
     apply();
+    // Make the left and right sides the same width so the page name is exactly in the middle (only when there is room for it)
+    function centre() {
+      var b = header.querySelector('.hbtn'), r = header.querySelector('.hright'); if (!b || !r) return;
+      header.style.removeProperty('--side');
+      var w = Math.max(b.offsetWidth, r.offsetWidth), cs = getComputedStyle(header);
+      var room = header.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - 2 * parseFloat(cs.columnGap) - 2 * w;
+      if (room >= 90) header.style.setProperty('--side', w + 'px');
+      // the search row sticks right under the green bar, whatever height the bar has
+      document.documentElement.style.setProperty('--hh', header.offsetHeight + 'px');
+    }
+    centre();
+    window.addEventListener('resize', centre);
+    window.addEventListener('load', centre);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(centre);
   });
 })();

@@ -61,8 +61,8 @@
     .room-ext { font-size: calc(12px * var(--ts, 1)); color: #666; margin-top: 4px; }
     .empty-msg { text-align: center; padding: 24px; color: #999; font-size: calc(14px * var(--ts, 1)); display: none; }
   </style>
-  <link rel="stylesheet" href="common.css?v=3">
-  <script src="common.js?v=3"></script>
+  <link rel="stylesheet" href="common.css?v=6">
+  <script src="common.js?v=6"></script>
   <script>
     function searchRooms() {
       const filter = document.getElementById('searchInput').value.toLowerCase();
@@ -82,7 +82,7 @@
   <header>
 <a class="hbtn" href="directory.html">&#8592; Back</a>
 <h1>C1 Patient Rooms</h1>
-<a class="hbtn home" href="index.html">&#127968; Home</a>
+<span class="hright"><a class="hbtn home" href="index.html" aria-label="Home">&#127968;<span class="lbl"> Home</span></a></span>
 </header>
   <div class="toolbar">
     <div class="search-wrap">
