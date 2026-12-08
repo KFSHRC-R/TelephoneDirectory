@@ -26,7 +26,7 @@
       background: #f5c518;
       color: #333;
       font-weight: 600;
-      font-size: 14px;
+      font-size: calc(14px * var(--ts, 1));
       padding: 10px;
       border-radius: 8px;
       text-decoration: none;
@@ -45,7 +45,7 @@
     .search-wrap input {
       width: 100%;
       padding: 10px 12px 10px 36px;
-      font-size: 15px;
+      font-size: calc(16px * var(--ts, 1));
       border: 1px solid #ccd;
       border-radius: 8px;
       outline: none;
@@ -53,11 +53,11 @@
       color: #1a1a1a;
     }
     .search-wrap input:focus { border-color: #005c2e; }
-    .search-icon { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); color: #999; font-size: 15px; }
-    .chips-label { font-size: 11px; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; color: #888; margin-bottom: 6px; }
+    .search-icon { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); color: #999; font-size: calc(15px * var(--ts, 1)); }
+    .chips-label { font-size: calc(11px * var(--ts, 1)); font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; color: #888; margin-bottom: 6px; }
     .chips { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
     .chip {
-      font-size: 12px;
+      font-size: calc(12px * var(--ts, 1));
       padding: 5px 12px;
       border-radius: 20px;
       border: 1px solid #dde8e3;
@@ -76,7 +76,7 @@
     .chip.active-role-co   { background: #993c1d; color: #fff; border-color: #993c1d; }
     main { padding: 16px; }
     .section-title {
-      font-size: 15px;
+      font-size: calc(15px * var(--ts, 1));
       font-weight: 600;
       color: #005c2e;
       margin-bottom: 12px;
@@ -98,13 +98,13 @@
     .doc-card.sp { background: #e1f5ee; border-color: #9fe1cb; }
     .doc-card.co { background: #faece7; border-color: #f5c4b3; }
     .doc-card.hidden { display: none; }
-    .doc-role { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 5px; }
+    .doc-role { font-size: calc(10px * var(--ts, 1)); font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 5px; }
     .doc-role.jr { color: #0c447c; }
     .doc-role.sr { color: #633806; }
     .doc-role.sp { color: #085041; }
     .doc-role.co { color: #4a1b0c; }
-    .doc-name { font-size: 13px; font-weight: 600; color: #1a1a1a; margin-bottom: 3px; }
-    .doc-pager { font-size: 12px; color: #555; }
+    .doc-name { font-size: calc(13px * var(--ts, 1)); font-weight: 600; color: #1a1a1a; margin-bottom: 3px; }
+    .doc-pager { font-size: calc(12px * var(--ts, 1)); color: #555; }
     .legend {
       display: flex;
       gap: 14px;
@@ -113,11 +113,13 @@
       padding-top: 14px;
       border-top: 1px solid #dde8e3;
     }
-    .legend-item { display: flex; align-items: center; gap: 6px; font-size: 12px; color: #666; }
+    .legend-item { display: flex; align-items: center; gap: 6px; font-size: calc(12px * var(--ts, 1)); color: #666; }
     .legend-dot { width: 10px; height: 10px; border-radius: 50%; }
     .service-section { display: none; }
     .service-section.active { display: block; }
   </style>
+  <link rel="stylesheet" href="common.css?v=3">
+  <script src="common.js?v=3"></script>
   <script>
     let activeService = 'general';
     let activeRole = 'all';
@@ -164,10 +166,10 @@
 <body>
   <div class="site-banner"><video class="site-banner-vid" autoplay muted playsinline preload="auto" poster="banner_poster.jpg"><source src="intro.mp4" type="video/mp4"><img src="banner_poster.jpg" alt="King Faisal Specialist Hospital &amp; Research Centre"></video></div>
   <header>
-<a href="directory.html" style="font-size:14px;font-weight:600;text-decoration:none;color:#fff;display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,0.15);padding:6px 12px;border-radius:999px;">&#8592; Back</a>
+<a class="hbtn" href="directory.html">&#8592; Back</a>
 <h1>Doctors</h1>
-<a href="https://docs.google.com/forms/d/e/1FAIpQLSdGJ35L7zMF5FGyhgAGRTk0yvmB-V3ewnJzt8hiVwUX4Zg_Ow/viewform?usp=dialog" target="_blank" style="margin-left:auto;font-size:14px;font-weight:600;text-decoration:none;color:#333;display:inline-flex;align-items:center;gap:5px;background:#f5c518;padding:6px 12px;border-radius:999px;">Report</a>
-    <a href="index.html" style="font-size:14px;font-weight:600;text-decoration:none;color:#fff;display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,0.15);padding:6px 12px;border-radius:999px;">&#127968; Home</a>
+<a class="hbtn report" href="https://docs.google.com/forms/d/e/1FAIpQLSdGJ35L7zMF5FGyhgAGRTk0yvmB-V3ewnJzt8hiVwUX4Zg_Ow/viewform?usp=dialog" target="_blank">Report</a>
+    <a class="hbtn home" href="index.html">&#127968; Home</a>
 </header>
   <div class="toolbar">
     <div class="search-wrap">

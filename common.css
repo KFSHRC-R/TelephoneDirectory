@@ -1,0 +1,31 @@
+/* Shared top bar: buttons on the first line, title and text-size buttons below, on every phone width */
+header, header.topbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 8px; padding: 12px 14px; }
+header::after { content: ""; order: 1; flex-basis: 100%; margin-top: -10px; }
+header .hbtn { display: inline-flex; flex: none; align-items: center; gap: 5px; min-height: 36px; padding: 6px 14px; border-radius: 999px; background: rgba(255,255,255,0.15); color: #fff; font-size: 14px; font-weight: 600; line-height: 1; white-space: nowrap; text-decoration: none; }
+header .hbtn.report { margin-left: auto; background: #f5c518; color: #333; }
+header .hbtn.home { margin-left: auto; }
+header .hbtn.report ~ .hbtn.home { margin-left: 0; }
+header h1 { order: 2; flex: 1; min-width: 0; }
+.textsize { order: 3; display: flex; flex: none; gap: 6px; }
+.textsize button { min-width: 44px; min-height: 36px; border: 1px solid rgba(255,255,255,0.4); border-radius: 8px; background: #fff; color: #005c2e; font: 700 15px/1 'Inter', sans-serif; cursor: pointer; touch-action: manipulation; }
+.textsize button:disabled { opacity: 0.45; cursor: default; }
+/* Wide tables scroll inside their own area, so the top bar never gets pushed off screen */
+main { overflow-x: auto; }
+/* Phones: four columns cannot fit, so each row shows the name with its details underneath */
+@media (max-width: 560px) {
+  main table, main tbody { display: block; }
+  main thead { display: none; }
+  main tbody tr { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; padding: 10px 12px; border-bottom: 1px solid #eef2f0; }
+  main tbody tr.hidden { display: none; }
+  main tbody tr:last-child { border-bottom: none; }
+  main tbody td { padding: 0; border: 0; min-width: 0; overflow-wrap: anywhere; }
+  main tbody td:first-child { flex-basis: 100%; font-weight: 600; }
+  main tbody td:empty { display: none; }
+  main tbody td::before { color: #666; font-size: 0.85em; }
+  #directoryTable td:nth-child(2):not(:empty)::before { content: "Ext. "; }
+  #directoryTable td:nth-child(3):not(:empty)::before { content: "Pager "; }
+  #interpreterTable td:nth-child(2):not(:empty)::before { content: "ID "; }
+  #interpreterTable td:nth-child(3):not(:empty)::before { content: "Contact "; }
+}
+/* With big text the doctors filter box would cover most of the screen, so let it scroll away */
+.bigtext .toolbar:has(.chips) { position: static; }

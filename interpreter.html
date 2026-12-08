@@ -32,7 +32,7 @@
     .search-wrap input {
       width: 100%;
       padding: 10px 12px 10px 36px;
-      font-size: 15px;
+      font-size: calc(16px * var(--ts, 1));
       border: 1px solid #ccd;
       border-radius: 8px;
       outline: none;
@@ -40,7 +40,7 @@
       color: #1a1a1a;
     }
     .search-wrap input:focus { border-color: #005c2e; }
-    .search-icon { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); color: #999; font-size: 15px; }
+    .search-icon { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); color: #999; font-size: calc(15px * var(--ts, 1)); }
     main { padding: 12px 16px 24px; }
     table {
       width: 100%;
@@ -49,7 +49,7 @@
       border-radius: 10px;
       overflow: hidden;
       border: 1px solid #dde8e3;
-      font-size: 14px;
+      font-size: calc(14px * var(--ts, 1));
     }
     thead th {
       background: #005c2e;
@@ -57,7 +57,7 @@
       padding: 11px 12px;
       text-align: left;
       font-weight: 500;
-      font-size: 13px;
+      font-size: calc(13px * var(--ts, 1));
     }
     tbody td {
       padding: 10px 12px;
@@ -70,7 +70,7 @@
     tr.hidden { display: none; }
     .lang-badge {
       display: inline-block;
-      font-size: 11px;
+      font-size: calc(11px * var(--ts, 1));
       font-weight: 500;
       padding: 2px 8px;
       border-radius: 20px;
@@ -78,8 +78,10 @@
       color: #085041;
       white-space: nowrap;
     }
-    .empty-msg { text-align: center; padding: 24px; color: #999; font-size: 14px; display: none; }
+    .empty-msg { text-align: center; padding: 24px; color: #999; font-size: calc(14px * var(--ts, 1)); display: none; }
   </style>
+  <link rel="stylesheet" href="common.css?v=3">
+  <script src="common.js?v=3"></script>
   <script>
     function searchTable() {
       const filter = document.getElementById('searchInput').value.toLowerCase();
@@ -97,9 +99,9 @@
 <body>
   <div class="site-banner"><video class="site-banner-vid" autoplay muted playsinline preload="auto" poster="banner_poster.jpg"><source src="intro.mp4" type="video/mp4"><img src="banner_poster.jpg" alt="King Faisal Specialist Hospital &amp; Research Centre"></video></div>
   <header>
-<a href="directory.html" style="font-size:14px;font-weight:600;text-decoration:none;color:#fff;display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,0.15);padding:6px 12px;border-radius:999px;">&#8592; Back</a>
+<a class="hbtn" href="directory.html">&#8592; Back</a>
 <h1>Interpreter Directory</h1>
-<a href="index.html" style="margin-left:auto;font-size:14px;font-weight:600;text-decoration:none;color:#fff;display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,0.15);padding:6px 12px;border-radius:999px;">&#127968; Home</a>
+<a class="hbtn home" href="index.html">&#127968; Home</a>
 </header>
   <div class="toolbar">
     <div class="search-wrap">
